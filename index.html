@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#150020" />
+  <meta name="description" content="NQH™ Reality Architect by Miindtraa Global — Session 13/14 manifestation mastery app for gap analysis, neuro-vision coding, aligned action, and evidence tracking." />
+  <title>NQH™ Reality Architect | Miindtraa Global</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/jpeg" href="assets/nqh-logo.jpeg" />
+  <link rel="apple-touch-icon" href="assets/nqh-logo.jpeg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="brand-block">
+        <img src="assets/nqh-logo.jpeg" alt="NQH Neurochakra Quantum Healing logo" class="brand-logo" />
+        <div>
+          <p class="eyebrow">Miindtraa Global</p>
+          <h1>NQH™ Reality Architect</h1>
+          <p class="brand-subtitle">Session 13/14 Manifestation Lab</p>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="navList">
+        <button class="nav-item active" data-view="dashboard" type="button">Dashboard</button>
+        <button class="nav-item" data-view="setup" type="button">Goal Setup</button>
+        <button class="nav-item" data-view="scanner" type="button">Gap Scanner</button>
+        <button class="nav-item" data-view="coding" type="button">Neuro-Vision Coding</button>
+        <button class="nav-item" data-view="tracker" type="button">Daily Tracker</button>
+        <button class="nav-item" data-view="evidence" type="button">Evidence Vault</button>
+        <button class="nav-item" data-view="practitioner" type="button">Practitioner Mode</button>
+        <button class="nav-item" data-view="ip" type="button">IP & Export</button>
+      </nav>
+
+      <div class="copyright-card">
+        <p>© <span id="yearNow"></span> Miindtraa Global</p>
+        <p>Dr Amaey & Pankaj</p>
+        <p>NQH™ proprietary training companion.</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Neurochakra Quantum Healing™</p>
+          <h2 id="viewTitle">Reality Dashboard</h2>
+        </div>
+        <div class="topbar-actions">
+          <button class="ghost-btn" id="printBtn" type="button">Print / Save PDF</button>
+          <button class="primary-btn" id="openSetupBtn" type="button">Update Goal</button>
+        </div>
+      </header>
+
+      <section id="dashboard" class="view active-view">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <p class="eyebrow gold">Session 13 + 14 Practice System</p>
+            <h3>Diagnose the gap. Install the vision. Repeat the identity. Act from the future.</h3>
+            <p class="soft-text">A guided Miindtraa app for Manifestation Foundations 2.0 and Neuro-Vision Coding 2.0 work.</p>
+            <div class="hero-actions">
+              <button class="primary-btn" data-jump="scanner" type="button">Run Gap Scanner</button>
+              <button class="secondary-btn" data-jump="coding" type="button">Begin Coding Practice</button>
+            </div>
+          </div>
+          <div class="hero-metric">
+            <div class="score-ring" id="completionRing" aria-label="Daily completion score"><span id="completionScore">0%</span></div>
+            <p>Today’s completion</p>
+          </div>
+        </div>
+
+        <div class="grid three">
+          <article class="metric-card">
+            <span class="metric-label">Vision</span>
+            <strong id="dashVision">0/10</strong>
+            <p id="dashVisionHint">Clarify your future scene.</p>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Repetition</span>
+            <strong id="dashRepetition">0/10</strong>
+            <p id="dashRepetitionHint">Install daily through practice.</p>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Aligned Action</span>
+            <strong id="dashAction">0/10</strong>
+            <p id="dashActionHint">Move from embodied identity.</p>
+          </article>
+        </div>
+
+        <div class="grid two">
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <p class="eyebrow">Current manifestation</p>
+                <h3 id="currentGoalTitle">No goal set yet</h3>
+              </div>
+              <button class="tiny-btn" data-jump="setup" type="button">Edit</button>
+            </div>
+            <p id="currentGoalMeta" class="soft-text">Create your goal to begin the Session 13/14 work.</p>
+            <div class="diagnosis-box" id="latestDiagnosis">Run the Gap Scanner to receive your current manifestation diagnosis.</div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <p class="eyebrow">Today’s NQH focus</p>
+                <h3 id="todaysFocus">Vision Reactivation</h3>
+              </div>
+            </div>
+            <ul class="checklist" id="todayChecklist">
+              <li><span></span> Complete one Neuro-Vision Coding practice</li>
+              <li><span></span> Choose one aligned action</li>
+              <li><span></span> Log one evidence entry</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="setup" class="view">
+        <div class="section-intro">
+          <p class="eyebrow gold">Goal Setup</p>
+          <h3>Define one reality clearly enough for the mind, body, energy, and action system to recognize.</h3>
+        </div>
+        <form id="goalForm" class="card form-card">
+          <label>Manifestation goal
+            <textarea id="goalText" rows="4" placeholder="Example: I am serving 5 paying clients per week at ₹3,000 per session by July 2026."></textarea>
+          </label>
+          <div class="form-grid">
+            <label>Life area
+              <select id="goalArea">
+                <option value="Healing Practice">Healing Practice</option>
+                <option value="Money & Abundance">Money & Abundance</option>
+                <option value="Career / Business">Career / Business</option>
+                <option value="Health & Body">Health & Body</option>
+                <option value="Relationship">Relationship</option>
+                <option value="Spiritual Growth">Spiritual Growth</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+            <label>Target date
+              <input id="goalDate" type="date" />
+            </label>
+          </div>
+          <label>Why this reality matters
+            <textarea id="goalWhy" rows="3" placeholder="What will this change in your identity, life, family, practice, and service?"></textarea>
+          </label>
+          <label>Future identity statement
+            <input id="identityText" type="text" placeholder="I am the kind of person who..." />
+          </label>
+          <div class="button-row">
+            <button class="primary-btn" type="submit">Save Goal</button>
+            <button class="secondary-btn" data-jump="scanner" type="button">Next: Gap Scanner</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="scanner" class="view">
+        <div class="section-intro">
+          <p class="eyebrow gold">Session 13 Tool</p>
+          <h3>NQH™ Manifestation Gap Scanner</h3>
+          <p class="soft-text">Rate the 3 manifestation levers: Vision, Repetition, and Aligned Action. Your lowest score becomes the immediate focus.</p>
+        </div>
+        <form id="scannerForm" class="card form-card">
+          <div class="slider-field">
+            <div><label for="visionScore">Vision clarity</label><p>How specific, sensory-rich, and emotionally alive is the vision?</p></div>
+            <input id="visionScore" type="range" min="0" max="10" value="5" />
+            <strong id="visionValue">5/10</strong>
+          </div>
+          <div class="slider-field">
+            <div><label for="repetitionScore">Repetition consistency</label><p>How often has the nervous system received this future signal in the last 7 days?</p></div>
+            <input id="repetitionScore" type="range" min="0" max="10" value="5" />
+            <strong id="repetitionValue">5/10</strong>
+          </div>
+          <div class="slider-field">
+            <div><label for="actionScore">Aligned action</label><p>What real-world action has been taken from the future identity?</p></div>
+            <input id="actionScore" type="range" min="0" max="10" value="5" />
+            <strong id="actionValue">5/10</strong>
+          </div>
+          <label>What feels most blocked right now?
+            <textarea id="blockText" rows="3" placeholder="Fear, confusion, inconsistency, procrastination, disbelief, lack of time..."></textarea>
+          </label>
+          <div class="button-row">
+            <button class="primary-btn" type="submit">Generate Diagnosis</button>
+            <button class="secondary-btn" data-jump="coding" type="button">Next: Coding Studio</button>
+          </div>
+        </form>
+        <article class="card result-card" id="scannerResult">
+          <p class="eyebrow">Diagnosis will appear here</p>
+          <h3>Run your first scan.</h3>
+        </article>
+      </section>
+
+      <section id="coding" class="view">
+        <div class="section-intro">
+          <p class="eyebrow gold">Session 14 Tool</p>
+          <h3>Neuro-Vision Coding Studio</h3>
+          <p class="soft-text">Install the future vision through sensory detail, emotional saturation, body anchoring, and repetition.</p>
+        </div>
+        <form id="codingForm" class="card form-card">
+          <div class="form-grid">
+            <label>What do you see in the completed reality?
+              <textarea id="sceneSee" rows="3"></textarea>
+            </label>
+            <label>What do you hear people saying?
+              <textarea id="sceneHear" rows="3"></textarea>
+            </label>
+          </div>
+          <div class="form-grid">
+            <label>Where are you and what is around you?
+              <textarea id="scenePlace" rows="3"></textarea>
+            </label>
+            <label>What proof is visible on your phone, calendar, bank, or messages?
+              <textarea id="sceneProof" rows="3"></textarea>
+            </label>
+          </div>
+          <div class="form-grid">
+            <label>Primary emotion
+              <select id="emotionSelect">
+                <option>Peace</option>
+                <option>Pride</option>
+                <option>Freedom</option>
+                <option>Safety</option>
+                <option>Abundance</option>
+                <option>Gratitude</option>
+                <option>Confidence</option>
+                <option>Relief</option>
+                <option>Expansion</option>
+              </select>
+            </label>
+            <label>Body location of this emotion
+              <input id="bodyLocation" type="text" placeholder="Heart, solar plexus, chest, face, spine..." />
+            </label>
+          </div>
+          <div class="form-grid">
+            <label>Chosen anchor
+              <select id="anchorSelect">
+                <option>Thumb + middle finger</option>
+                <option>Hand on heart</option>
+                <option>Hand on solar plexus</option>
+                <option>Gentle breath lock</option>
+                <option>Spoken code word</option>
+              </select>
+            </label>
+            <label>Anchor phrase
+              <input id="anchorPhrase" type="text" value="This is already becoming my reality." />
+            </label>
+          </div>
+          <label>One aligned action from this future identity
+            <input id="codingAction" type="text" placeholder="Example: I follow up with 3 warm leads today." />
+          </label>
+          <div class="button-row">
+            <button class="primary-btn" type="submit">Generate My Script</button>
+            <button class="secondary-btn" id="copyScriptBtn" type="button">Copy Script</button>
+          </div>
+        </form>
+        <article class="card script-card" id="generatedScript">
+          <p class="eyebrow">Generated script</p>
+          <h3>Your Neuro-Vision Coding script will appear here.</h3>
+        </article>
+      </section>
+
+      <section id="tracker" class="view">
+        <div class="section-intro">
+          <p class="eyebrow gold">Daily Repetition + Action</p>
+          <h3>Track the behaviour of the future identity, not just the wish.</h3>
+        </div>
+        <form id="dailyForm" class="card form-card">
+          <div class="form-grid">
+            <label>Date
+              <input id="dailyDate" type="date" />
+            </label>
+            <label>Today's state in one word
+              <input id="dailyState" type="text" placeholder="Calm, clear, confident, resistant..." />
+            </label>
+          </div>
+          <div class="checkbox-grid">
+            <label><input id="didVision" type="checkbox" /> Vision practice completed</label>
+            <label><input id="didRepetition" type="checkbox" /> Repetition completed</label>
+            <label><input id="didAction" type="checkbox" /> Aligned action completed</label>
+            <label><input id="didEvidence" type="checkbox" /> Evidence logged</label>
+          </div>
+          <label>Today’s aligned action
+            <input id="dailyAction" type="text" placeholder="What would future-you do today?" />
+          </label>
+          <label>What blocked or supported action today?
+            <textarea id="dailyReflection" rows="3"></textarea>
+          </label>
+          <button class="primary-btn" type="submit">Save Daily Log</button>
+        </form>
+        <article class="card">
+          <div class="card-head">
+            <div><p class="eyebrow">Recent daily logs</p><h3>Consistency record</h3></div>
+            <button class="tiny-btn" id="clearLogsBtn" type="button">Clear logs</button>
+          </div>
+          <div id="dailyLogs" class="entry-list"></div>
+        </article>
+      </section>
+
+      <section id="evidence" class="view">
+        <div class="section-intro">
+          <p class="eyebrow gold">Reality Evidence Vault</p>
+          <h3>Collect micro-evidence so the mind stops saying “nothing is happening.”</h3>
+        </div>
+        <form id="evidenceForm" class="card form-card">
+          <div class="form-grid">
+            <label>Date
+              <input id="evidenceDate" type="date" />
+            </label>
+            <label>Evidence type
+              <select id="evidenceType">
+                <option>Inner shift</option>
+                <option>Emotional shift</option>
+                <option>Client inquiry</option>
+                <option>Money movement</option>
+                <option>New opportunity</option>
+                <option>Synchronicity</option>
+                <option>Aligned action completed</option>
+                <option>Relationship / conversation shift</option>
+                <option>Health / body signal</option>
+                <option>Confidence improvement</option>
+              </select>
+            </label>
+          </div>
+          <label>What evidence appeared?
+            <textarea id="evidenceText" rows="4" placeholder="Example: A person replied to my story asking about a session."></textarea>
+          </label>
+          <label>What meaning do you choose to give this evidence?
+            <textarea id="evidenceMeaning" rows="3" placeholder="Example: My field is becoming visible to the right clients."></textarea>
+          </label>
+          <button class="primary-btn" type="submit">Add Evidence</button>
+        </form>
+        <article class="card">
+          <div class="card-head">
+            <div><p class="eyebrow">Evidence timeline</p><h3 id="evidenceCount">0 entries</h3></div>
+            <button class="tiny-btn" id="exportCsvBtn" type="button">Export CSV</button>
+          </div>
+          <div id="evidenceList" class="entry-list"></div>
+        </article>
+      </section>
+
+      <section id="practitioner" class="view">
+        <div class="section-intro">
+          <p class="eyebrow gold">Practitioner Mode</p>
+          <h3>Use Session 13/14 work ethically with clients while protecting Miindtraa IP.</h3>
+          <p class="soft-text">Client notes are stored locally on this device only.</p>
+        </div>
+        <form id="clientForm" class="card form-card">
+          <div class="form-grid">
+            <label>Client name
+              <input id="clientName" type="text" placeholder="Client name" />
+            </label>
+            <label>Primary gap
+              <select id="clientGap">
+                <option>Vision</option>
+                <option>Repetition</option>
+                <option>Aligned Action</option>
+                <option>Mixed / To be assessed</option>
+              </select>
+            </label>
+          </div>
+          <label>Client manifestation goal
+            <textarea id="clientGoal" rows="3"></textarea>
+          </label>
+          <div class="form-grid">
+            <label>Suggested homework
+              <select id="clientHomework">
+                <option>7-day Neuro-Vision Coding</option>
+                <option>Vision Reactivation Ritual</option>
+                <option>Daily Aligned Action Tracker</option>
+                <option>Reality Evidence Vault</option>
+                <option>Full Session 13/14 sequence</option>
+              </select>
+            </label>
+            <label>Next review date
+              <input id="clientReview" type="date" />
+            </label>
+          </div>
+          <label>Session notes
+            <textarea id="clientNotes" rows="4"></textarea>
+          </label>
+          <button class="primary-btn" type="submit">Save Client Note</button>
+        </form>
+        <article class="card">
+          <div class="card-head">
+            <div><p class="eyebrow">Client work board</p><h3>Manifestation support cases</h3></div>
+            <button class="tiny-btn" id="clearClientsBtn" type="button">Clear clients</button>
+          </div>
+          <div id="clientList" class="entry-list"></div>
+        </article>
+      </section>
+
+      <section id="ip" class="view">
+        <div class="section-intro">
+          <p class="eyebrow gold">IP, Safety & Export</p>
+          <h3>Protect the work. Use it cleanly. Back up your progress.</h3>
+        </div>
+        <div class="grid two">
+          <article class="card">
+            <p class="eyebrow">Proprietary notice</p>
+            <h3>Copyright Miindtraa Global | Dr Amaey & Pankaj</h3>
+            <p class="soft-text">NQH™, Neurochakra Quantum Healing™, Reality Architect tools, manifestation gap scanner, Neuro-Vision Coding prompts, worksheets, and practitioner flow are proprietary Miindtraa training companions for enrolled students and certified practitioners.</p>
+            <div class="notice-box">Unauthorized copying, teaching, resale, distribution, or reproduction of this app content is prohibited without written permission from Miindtraa Global.</div>
+          </article>
+          <article class="card">
+            <p class="eyebrow">Data tools</p>
+            <h3>Backup / Restore</h3>
+            <div class="button-row stacked">
+              <button class="primary-btn" id="exportJsonBtn" type="button">Download Full Backup</button>
+              <label class="file-label">Restore Backup<input id="restoreInput" type="file" accept="application/json" /></label>
+              <button class="secondary-btn danger" id="resetAllBtn" type="button">Reset All Local Data</button>
+            </div>
+          </article>
+        </div>
+        <article class="card">
+          <p class="eyebrow">Ethical use note</p>
+          <p class="soft-text">This app is a personal growth and practitioner training companion. It is not a substitute for emergency care, medical treatment, psychiatric care, or psychotherapy when those are required. Practitioners must stay within their professional scope and refer whenever safety, crisis, trauma, or diagnosis is outside their competence.</p>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal active" id="agreementModal" role="dialog" aria-modal="true" aria-labelledby="agreementTitle">
+    <div class="modal-card">
+      <img src="assets/nqh-logo.jpeg" alt="NQH logo" class="modal-logo" />
+      <p class="eyebrow gold">Access Agreement</p>
+      <h2 id="agreementTitle">NQH™ Reality Architect</h2>
+      <p>Before entering, confirm that you understand this is proprietary Miindtraa Global material for Session 13/14 based NQH™ practice.</p>
+      <label class="agreement-check"><input id="agreeCheck" type="checkbox" /> I understand that this app, worksheets, prompts, and workflows are copyrighted by Miindtraa Global | Dr Amaey & Pankaj and may not be copied, taught, resold, or distributed without written permission.</label>
+      <button class="primary-btn full" id="enterAppBtn" type="button" disabled>Enter App</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
